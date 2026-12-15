@@ -123,9 +123,9 @@ export async function POST(request: Request) {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: runtimeEnv.OPENAI_MODEL || process.env.OPENAI_MODEL || "gpt-5-mini",
+        model: runtimeEnv.OPENAI_MODEL?.trim() || process.env.OPENAI_MODEL?.trim() || "gpt-6-luna",
         store: false,
-        reasoning: { effort: "minimal" },
+        reasoning: { effort: "low" },
         instructions,
         input: messages,
         text: { format: { type: "json_schema", name: "ao_reply", strict: true, schema: agentReplySchema } },
