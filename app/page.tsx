@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import MacroPromo from "../components/MacroPromo";
 import MacroDetails from "../components/MacroDetails";
 import MacroMotion from "../components/MacroMotion";
+import SiteIndex from "../components/SiteIndex";
 
 const checkoutUrl = "https://buy.stripe.com/14AbJ3874afa4n182mc3m01";
 
@@ -28,7 +29,6 @@ const works: Work[] = [
 
 export default function Home() {
   const [active, setActive] = useState(0);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [cursor, setCursor] = useState({ x: 50, y: 42 });
   const [clock, setClock] = useState("");
   const galleryScrollY = useRef<number | null>(null);
@@ -54,13 +54,6 @@ export default function Home() {
     galleryScrollY.current = null;
   }, [active]);
 
-  const menuItems = [
-    { label: "Home", href: "#top", external: false },
-    { label: "Products", href: "#objects", external: false },
-    { label: "Macro Kii", href: "/macrokii", external: false },
-    { label: "Cyberdecks", href: "/cyberdecks", external: false },
-  ];
-
   return (
     <main id="top" onPointerMove={(event) => setCursor({
       x: (event.clientX / window.innerWidth) * 100,
@@ -68,28 +61,7 @@ export default function Home() {
     })}>
       <div className="ambient" style={{ "--x": `${cursor.x}%`, "--y": `${cursor.y}%` } as React.CSSProperties} />
 
-      <nav className="nav home-motion-nav">
-        <a className="wordmark" href="#top" aria-label="Akiiro Vision home">AKIIRO<span>®</span></a>
-        <div className="nav-center">Independent intelligence / 2026</div>
-        <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen}>
-          <span>{menuOpen ? "Close" : "Index"}</span><i /><i />
-        </button>
-      </nav>
-
-      <aside className={`menu ${menuOpen ? "is-open" : ""}`} aria-hidden={!menuOpen}>
-        <div className="menu-count">01-04 / Index</div>
-        {menuItems.map((item, index) => (
-          <a
-            href={item.href}
-            key={item.label}
-            onClick={() => setMenuOpen(false)}
-            target={item.external ? "_blank" : undefined}
-            rel={item.external ? "noopener noreferrer" : undefined}
-          >
-            <small>0{index + 1}</small>{item.label}
-          </a>
-        ))}
-      </aside>
+      <SiteIndex />
 
       <div className="home-intro-sections">
       <MacroMotion downloadLabel="Download" />

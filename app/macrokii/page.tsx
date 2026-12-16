@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SiteIndex from "../../components/SiteIndex";
 import "./macrokii.css";
 import "./pro.css";
 import MacroInterface from "./MacroInterface";
@@ -82,11 +83,7 @@ export default function MacroKiiPage() {
     <main className="mk-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <nav className="mk-nav" aria-label="Macro Kii navigation">
-        <a href="/" className="mk-brand">AKIIRO®</a>
-        <span>AO / ADVANCED OPERATOR</span>
-        <a href="/downloads">Download Macro Kii</a>
-      </nav>
+      <SiteIndex />
 
       <header className="mk-hero">
         <div className="mk-kicker">MACRO-CENTERED WORKSPACE / 2026</div>

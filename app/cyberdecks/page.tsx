@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SiteIndex from "../../components/SiteIndex";
 import "./cyberdecks.css";
 
 const checkoutUrl = "https://buy.stripe.com/14AbJ3874afa4n182mc3m01";
@@ -23,14 +24,7 @@ export const metadata: Metadata = {
 export default function CyberdecksPage() {
   return (
     <main className="deck-page" id="top">
-      <nav className="deck-nav" aria-label="Studio-A navigation">
-        <a className="deck-wordmark" href="/" aria-label="Akiiro home">AKIIRO<span>®</span></a>
-        <div className="deck-nav-links">
-          <a href="/">Home</a>
-          <a href="/#objects">Products</a>
-          <a href="/cyberdecks" aria-current="page">Cyberdecks</a>
-        </div>
-      </nav>
+      <SiteIndex />
 
       <section className="deck-hero" aria-labelledby="studio-a-title">
         <img src="/assets/studio-a/hero-black.png" alt="Black Studio-A cyberdeck in a sculptural profile view" />
